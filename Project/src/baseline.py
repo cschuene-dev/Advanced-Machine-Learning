@@ -1,6 +1,8 @@
 import textstat 
 import numpy as np
 from dataLoader import train, test, data, levels
+from helper import parallel_data
+from helper import save_results
 from collections import Counter
 from sklearn.model_selection import GroupKFold
 from sklearn.metrics import f1_score, confusion_matrix
@@ -8,18 +10,6 @@ import seaborn
 from seaborn import heatmap
 import matplotlib.pyplot as plt
 
-def parallel_data(data):
-    t, y, g = [], [], [] 
-# parallel arrays holding the full text not split into paragraphs t
-# the reading level y
-# the text ID or group g
-    for text_ID, versions in data.items():
-        for level in levels:
-            full_text = " ".join(data[text_ID][level])
-            t.append(full_text)
-            y.append(level)
-            g.append(text_ID)
-    return t, y, g
 
 t_train, y_train, g_train = parallel_data(train)
 t_test, y_test, g_test = parallel_data(test)
@@ -101,9 +91,12 @@ def display_cm(cm, title, filename, normalize=False):
 
 acc_all, f1_all, cm_all = baseline_eval(baseline_predict(th_low, th_high, score_all), y_all)
 acc_test, f1_test, cm_test = baseline_eval(baseline_predict(th_low, th_high, score_test), y_test)
+baseline_metrics = {"accuracy": acc_test, "macro f1": f1_test, "confusion matrix": cm_test}
 
 print(f"Accuracy for the whole data: {acc_all}.\n f1 marco for the whole data: {f1_all}.")
 display_cm(cm_all, "Confusion matrix: whole data.", "Project/plots/CM_Base_allData.png")
 
 print(f"Accuracy for the test data: {acc_test}.\n f1 marco for the test data: {f1_test}.")
 display_cm(cm_test, "Confusion matrix: test data.", "Project/plots/CM_Base_testData.png")
+
+save_results("basline", "test", baseline_metrics)

@@ -13,7 +13,7 @@ levels = ["Elementary", "Intermediate", "Advanced"] # name of the levels are the
 def getDF (path):
     data = {}
     i = 1
-    for file in pathRaw.glob("*.csv"):
+    for file in list(sorted(pathRaw.glob("*.csv"))):
         # working through the right encodings
         text = file.read_text(encoding="mac_roman") 
         (pathOut/file.name).write_text(text, encoding="utf-8")
