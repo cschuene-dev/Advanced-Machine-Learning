@@ -40,9 +40,3 @@ train_IDs, test_IDs = train_test_split(IDs, train_size = 0.8, random_state=42)
 # Using the IDs to make sure every article group stays intact otherwise I would possibly have data leakage
 train = {id : data[id] for id in train_IDs}
 test = {id : data[id] for id in test_IDs}
-
-
-
-
-
-    

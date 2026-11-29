@@ -26,22 +26,10 @@ score_all, y_all, g_all = np.array(score_all), np.array(y_all), np.array(g_all)
 
 print(len(t_train), len(y_train), len(g_train)) # check that all lists have the same length
 print(set(Counter(g_train).values())) # check that every text_ID appears three times once for each level for all texts
-print(score_train[:12])
-print(y_train[:12])
-print(g_train[:12])
 
-# function that will be used for the prediction, it takes two thresholds
 # With the FRE lower score means more difficult
 # anything below t_low is advanced, anything equal or above t_low is intermediate until it is higher than t_high,
 # which makes it elementary.
-gkf = GroupKFold(n_splits = 5)
-
-#for i, (train_index, valid_index) in enumerate(gkf.split(score, y, g)):
-    #print(f"Fold {i}:")
-    #print(f"Train: index={train_index}, group={g[train_index]}")
-    #print(f"Validation:  index={valid_index}, group={g[valid_index]}")
-
-folds = list(gkf.split(score_train, y_train, g_train)) # saving the folds so I can use them later in my other models with the same splits
 
 # I am defining the thresholds myself based on the FRE documentation
 # The documentation reports seven classes in total.
