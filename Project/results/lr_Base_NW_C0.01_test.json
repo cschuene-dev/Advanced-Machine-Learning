@@ -1,0 +1,14 @@
+{
+    "model": "lr_Base_NW_C0.01",
+    "split": "test",
+    "metrics": [
+        {
+            "features": "Base_NW",
+            "C": 0.01,
+            "accuracy": 0.6578947368421053,
+            "macro_f1": 0.6409359020486486
+        }
+    ],
+    "params": null,
+    "label_order": null
+}

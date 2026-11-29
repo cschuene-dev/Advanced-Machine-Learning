@@ -1,0 +1,27 @@
+{
+    "model": "basline",
+    "split": "test",
+    "metrics": {
+        "accuracy": 0.39473684210526316,
+        "macro f1": 0.3175301401107853,
+        "confusion matrix": [
+            [
+                0,
+                35,
+                3
+            ],
+            [
+                0,
+                29,
+                9
+            ],
+            [
+                0,
+                22,
+                16
+            ]
+        ]
+    },
+    "params": null,
+    "label_order": null
+}

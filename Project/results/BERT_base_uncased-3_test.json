@@ -1,0 +1,17 @@
+{
+    "model": "BERT_base_uncased-3",
+    "split": "Test",
+    "metrics": [
+        {
+            "accuracy": 0.4473684210526316,
+            "Macro-F1": 0.3797979797979798,
+            "train_loss_epoch": [
+                1.1167818225663284,
+                1.0871644020080566,
+                0.8512304014173048
+            ]
+        }
+    ],
+    "params": null,
+    "label_order": null
+}
